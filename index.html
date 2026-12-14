@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CagliariGPG Hub • Portale Studio Concorso 8 GPG</title>
+    <style>
+        :root {
+            --bg-main: #EBF5FB;
+            --bg-dots: #D2E7F5;
+            --navy: #1A365D;
+            --navy-dark: #102442;
+            --indigo: #312E81;
+            --indigo-accent: #4338CA;
+            --gold: #D97706;
+            --gold-bright: #F59E0B;
+            --gold-soft: #FEF3C7;
+            --sky: #0284C7;
+            --sky-soft: #E0F2FE;
+            --emerald: #059669;
+            --emerald-soft: #D1FAE5;
+            --rose: #E11D48;
+            --rose-soft: #FFE4E6;
+            --slate-50: #F8FAFC;
+            --slate-100: #F1F5F9;
+            --slate-200: #E2E8F0;
+            --slate-400: #94A3B8;
+            --slate-500: #64748B;
+            --slate-700: #334155;
+            --white: #FFFFFF;
+            --shadow: 0 6px 22px rgba(26, 54, 93, 0.09);
+            --shadow-lg: 0 10px 28px rgba(26, 54, 93, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-main);
+            background-image: radial-gradient(var(--bg-dots) 1.3px, transparent 1.3px);
+            background-size: 20px 20px;
+            color: var(--navy);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: calc(28px + env(safe-area-inset-bottom));
+        }
+
+        .hub-shell {
+            width: 100%;
+            max-width: 520px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 16px 14px 20px 14px;
+            gap: 14px;
+        }
+
+        /* Institutional Header */
+        .hub-header {
+            background: linear-gradient(135deg, var(--navy) 0%, #23487A 100%);
+            color: var(--white);
+            border-radius: 24px;
+            padding: 18px 18px 16px 18px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hub-header::after {
+            content: "";
+            position: absolute;
+            right: -28px;
+            top: -28px;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            pointer-events: none;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .shield-badge {
+            width: 48px;
+            height: 48px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1.5px solid rgba(251, 191, 36, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .kicker-pill {
+            display: inline-block;
+            font-size: 9.5px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            background: rgba(245, 158, 11, 0.22);
+            color: #FDE68A;
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            padding: 3px 9px;
+            border-radius: 999px;
+            margin-bottom: 4px;
+        }
+
+        h1 {
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            color: var(--white);
+        }
+
+        h1 span {
+            color: #FBBF24;
+        }
+
+        .header-sub {
+            font-size: 12px;
+            color: #CBD5E1;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        /* Deadline Banner */
+        .deadline-card {
+            background: var(--white);
+            border-left: 5px solid var(--rose);
+            border-radius: 18px;
+            padding: 12px 14px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .deadline-info {
+            min-width: 0;
+        }
+
+        .deadline-label {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--rose);
+            margin-bottom: 2px;
+        }
+
+        .deadline-text {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1.35;
+        }
+
+        .countdown-box {
+            background: var(--rose-soft);
+            color: #9F1239;
+            border: 1px solid #FECDD3;
+            border-radius: 12px;
+            padding: 6px 10px;
+            text-align: center;
+            flex-shrink: 0;
+            min-width: 78px;
+        }
+
+        .countdown-val {
+            font-size: 14px;
+            font-weight: 800;
+            line-height: 1.1;
+            display: block;
+        }
+
+        .countdown-unit {
+            font-size: 9.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* Section Headings */
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2px 4px;
+            margin-top: 2px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--navy);
+        }
+
+        .section-tag {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--sky);
+            background: var(--sky-soft);
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        /* Simulator App Cards */
+        .app-card {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            text-decoration: none;
+            border-radius: 22px;
+            padding: 16px;
+            box-shadow: var(--shadow-lg);
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
+            position: relative;
+        }
+
+        .app-card:active {
+            transform: scale(0.985);
+        }
+
+        .app-card.base {
+            background: linear-gradient(135deg, #1A365D 0%, #0F294A 100%);
+            color: var(--white);
+            border: 1.5px solid rgba(56, 189, 248, 0.35);
+        }
+
+        .app-card.advanced {
+            background: linear-gradient(135deg, #1E1B4B 0%, #3730A3 100%);
+            color: var(--white);
+            border: 2px solid #FBBF24;
+        }
+
+        .app-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .pill-badge {
+            font-size: 9.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 3px 9px;
+            border-radius: 8px;
+        }
+
+        .pill-sky {
+            background: rgba(56, 189, 248, 0.2);
+            color: #BAE6FD;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+        }
+
+        .pill-gold {
+            background: #F59E0B;
+            color: #1E1B4B;
+        }
+
+        .progress-pill {
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.22);
+            color: #A7F3D0;
+            border: 1px solid rgba(52, 211, 153, 0.4);
+        }
+
+        .app-card-body {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .app-card-title {
+            font-size: 16.5px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 4px;
+        }
+
+        .app-card-desc {
+            font-size: 12px;
+            line-height: 1.4;
+            color: #E2E8F0;
+        }
+
+        .arrow-circle {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* PDF Dispense Cards */
+        .pdf-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .pdf-card {
+            background: var(--white);
+            border-radius: 18px;
+            padding: 13px 14px;
+            box-shadow: var(--shadow);
+            text-decoration: none;
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            transition: transform 0.12s ease, border-color 0.15s ease;
+        }
+
+        .pdf-card:active {
+            transform: scale(0.985);
+            border-color: var(--sky);
+        }
+
+        .pdf-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 10px;
+            flex-shrink: 0;
+        }
+
+        .pdf-icon.c1 { background: #FFF7ED; color: #C2410C; border: 1px solid #FED7AA; }
+        .pdf-icon.c2 { background: #FFF1F2; color: #BE123C; border: 1px solid #FECDD3; }
+        .pdf-icon.c3 { background: #F0F9FF; color: #0369A1; border: 1px solid #BAE6FD; }
+        .pdf-icon.c4 { background: #F0FDF4; color: #15803D; border: 1px solid #BBF7D0; }
+        .pdf-icon.c5 { background: #F5F3FF; color: #6D28D9; border: 1px solid #DDD6FE; }
+
+        .pdf-meta {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .pdf-title {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--navy);
+            line-height: 1.3;
+            margin-bottom: 2px;
+        }
+
+        .pdf-sub {
+            font-size: 11.5px;
+            color: var(--slate-500);
+            line-height: 1.35;
+        }
+
+        .pdf-open-tag {
+            font-size: 10.5px;
+            font-weight: 800;
+            color: var(--sky);
+            background: var(--sky-soft);
+            padding: 5px 9px;
+            border-radius: 999px;
+            flex-shrink: 0;
+        }
+
+        /* Collapsible Guide & Settings Card */
+        .settings-card {
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 1px solid var(--slate-200);
+        }
+
+        .settings-toggle {
+            width: 100%;
+            background: var(--white);
+            border: none;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .settings-toggle-title {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .settings-toggle-sub {
+            font-size: 11px;
+            color: var(--slate-500);
+            margin-top: 2px;
+        }
+
+        .settings-body {
+            padding: 0 16px 16px 16px;
+            border-top: 1px solid var(--slate-100);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .guide-box {
+            background: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            border-radius: 14px;
+            padding: 11px 12px;
+            font-size: 11.5px;
+            color: var(--slate-700);
+            line-height: 1.45;
+            margin-top: 12px;
+        }
+
+        .guide-box strong {
+            color: var(--navy);
+        }
+
+        .guide-box ol {
+            padding-left: 18px;
+            margin-top: 5px;
+        }
+
+        .guide-box li + li {
+            margin-top: 4px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .form-group label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--slate-700);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: 1px solid #CBD5E1;
+            font-size: 12px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            background: var(--slate-50);
+            color: var(--navy);
+        }
+
+        .btn-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .btn-save {
+            border: none;
+            background: var(--navy);
+            color: var(--white);
+            font-size: 12px;
+            font-weight: 800;
+            padding: 10px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+
+        .btn-reset {
+            border: 1.5px solid #CBD5E1;
+            background: var(--white);
+            color: var(--slate-700);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 10px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+
+        .status-toast {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #065F46;
+            background: var(--emerald-soft);
+            border: 1px solid #A7F3D0;
+            padding: 8px 10px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 11px;
+            color: var(--slate-500);
+            font-weight: 600;
+            padding-top: 4px;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+    <div class="hub-shell">
+        <!-- Institutional Header -->
+        <header class="hub-header">
+            <div class="header-top">
+                <div class="shield-badge" aria-hidden="true">
+                    <svg width="26" height="26" fill="none" stroke="#FBBF24" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke="#FFFFFF" d="M9 12l2 2 4-4"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="kicker-pill">Portale di Preparazione Concorsuale</div>
+                    <h1>Cagliari<span>GPG</span> Hub</h1>
+                </div>
+            </div>
+            <p class="header-sub">Comune di Cagliari • Concorso 8 Guardie Particolari Giurate Armate (Art. 7 Bando)</p>
+        </header>
+
+        <!-- Deadline Reminder Banner -->
+        <section class="deadline-card" aria-label="Promemoria scadenza domanda">
+            <div class="deadline-info">
+                <div class="deadline-label">Scadenza Domanda Portale InPA</div>
+                <div class="deadline-text">18 Dicembre 2026 ore 12:00<br><span style="font-size:11px; font-weight:600; color:#64748B;">Tassa di partecipazione: € 10,00 (pagoPA)</span></div>
+            </div>
+            <div class="countdown-box" id="countdown-box">
+                <span class="countdown-val" id="countdown-val">--</span>
+                <span class="countdown-unit" id="countdown-unit">Calcolo</span>
+            </div>
+        </section>
+
+        <!-- Section 1: Interactive Simulators -->
+        <div class="section-header">
+            <span class="section-title">1. Simulatori Interattivi</span>
+            <span class="section-tag">500 Quiz Totali</span>
+        </div>
+
+        <a id="link-app-base" href="./cagliari_gpg_quiz.html" class="app-card base">
+            <div class="app-card-top">
+                <span class="pill-badge pill-sky">Base + Manuale Studio</span>
+                <span id="prog-base" class="progress-pill">0/250 completati</span>
+            </div>
+            <div class="app-card-body">
+                <div>
+                    <div class="app-card-title">CagliariGPG Quiz — Base &amp; Manuale</div>
+                    <div class="app-card-desc">250 Quiz (90 Trabocchetto) • Prontuario completo delle 5 materie • 24 Casi Orale • Simulatore Scritto &amp; Urna.</div>
+                </div>
+                <div class="arrow-circle" aria-hidden="true">
+                    <svg width="20" height="20" fill="none" stroke="#FFFFFF" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </div>
+            </div>
+        </a>
+
+        <a id="link-app-adv" href="./cagliari_gpg_quiz_avanzato.html" class="app-card advanced">
+            <div class="app-card-top">
+                <span class="pill-badge pill-gold">Edizione Avanzata • Inediti</span>
+                <span id="prog-adv" class="progress-pill">0/250 completati</span>
+            </div>
+            <div class="app-card-body">
+                <div>
+                    <div class="app-card-title">CagliariGPG Quiz — Edizione Avanzata</div>
+                    <div class="app-card-desc">250 Nuovi Quiz Inediti • Alta Difficoltà &amp; Riforme • 24 Nuovi Casi Orale (8 Zona Grigia) • Memoria separata.</div>
+                </div>
+                <div class="arrow-circle" aria-hidden="true">
+                    <svg width="20" height="20" fill="none" stroke="#FBBF24" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </div>
+            </div>
+        </a>
+
+        <!-- Section 2: Theoretical PDF Study Guides -->
+        <div class="section-header" style="margin-top:4px;">
+            <span class="section-title">2. Dispense Teoriche PDF</span>
+            <span class="section-tag">Studio da Zero</span>
+        </div>
+
+        <div class="pdf-list">
+            <a id="link-pdf-1" href="./dispensa_1_tulps_dm269.pdf" target="_blank" rel="noopener" class="pdf-card">
+                <div class="pdf-icon c1">
+                    <span>PDF</span>
+                    <span style="font-size:12px;">01</span>
+                </div>
+                <div class="pdf-meta">
+                    <div class="pdf-title">Dispensa 1 — T.U.L.P.S. e D.M. 269/2010</div>
+                    <div class="pdf-sub">Requisiti GPG, Prefetto vs Questore, porto d'armi, servizi di vigilanza e tiro TSN.</div>
+                </div>
+                <span class="pdf-open-tag">Apri</span>
+            </a>
+
+            <a id="link-pdf-2" href="./dispensa_2_diritto_penale.pdf" target="_blank" rel="noopener" class="pdf-card">
+                <div class="pdf-icon c2">
+                    <span>PDF</span>
+                    <span style="font-size:12px;">02</span>
+                </div>
+                <div class="pdf-meta">
+                    <div class="pdf-title">Dispensa 2 — Diritto e Procedura Penale</div>
+                    <div class="pdf-sub">Incaricato Pubblico Servizio, Legittima difesa art. 52 vs 53 c.p., Arresto art. 383 c.p.p.</div>
+                </div>
+                <span class="pdf-open-tag">Apri</span>
+            </a>
+
+            <a id="link-pdf-3" href="./dispensa_3_tuel_enti_locali.pdf" target="_blank" rel="noopener" class="pdf-card">
+                <div class="pdf-icon c3">
+                    <span>PDF</span>
+                    <span style="font-size:12px;">03</span>
+                </div>
+                <div class="pdf-meta">
+                    <div class="pdf-title">Dispensa 3 — TUEL e Ordinamento Enti Locali</div>
+                    <div class="pdf-sub">Consiglio, Giunta, Sindaco, Ordinanze artt. 50 e 54 TUEL, Dirigenti art. 107.</div>
+                </div>
+                <span class="pdf-open-tag">Apri</span>
+            </a>
+
+            <a id="link-pdf-4" href="./dispensa_4_diritto_amministrativo.pdf" target="_blank" rel="noopener" class="pdf-card">
+                <div class="pdf-icon c4">
+                    <span>PDF</span>
+                    <span style="font-size:12px;">04</span>
+                </div>
+                <div class="pdf-meta">
+                    <div class="pdf-title">Dispensa 4 — Diritto Amministrativo e Pubblico Impiego</div>
+                    <div class="pdf-sub">L. 241/90, termini, accesso agli atti/FOIA, D.P.R. 445/2000 e Codice Comportamento.</div>
+                </div>
+                <span class="pdf-open-tag">Apri</span>
+            </a>
+
+            <a id="link-pdf-5" href="./dispensa_5_privacy_videosorveglianza.pdf" target="_blank" rel="noopener" class="pdf-card">
+                <div class="pdf-icon c5">
+                    <span>PDF</span>
+                    <span style="font-size:12px;">05</span>
+                </div>
+                <div class="pdf-meta">
+                    <div class="pdf-title">Dispensa 5 — Privacy, GDPR e Videosorveglianza</div>
+                    <div class="pdf-sub">Reg. UE 2016/679, ruoli, cartellonistica, tempi conservazione, Art. 4 Statuto Lavoratori.</div>
+                </div>
+                <span class="pdf-open-tag">Apri</span>
+            </a>
+        </div>
+
+        <!-- Section 3: Collapsible Quick Guide & Filename Settings -->
+        <section class="settings-card">
+            <button type="button" class="settings-toggle" onclick="toggleSettingsPanel()" aria-expanded="false" id="settings-toggle-btn">
+                <div>
+                    <div class="settings-toggle-title">Guida Rapida &amp; Impostazioni Link</div>
+                    <div class="settings-toggle-sub">Salva su Schermata Home, ripristina backup JSON o adatta nomi file</div>
+                </div>
+                <svg id="settings-chevron" width="18" height="18" fill="none" stroke="#1A365D" stroke-width="2.5" viewBox="0 0 24 24" style="flex-shrink:0; transition:transform 0.2s ease;">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                </svg>
+            </button>
+
+            <div id="settings-body" class="settings-body hidden">
+                <div class="guide-box">
+                    <strong>Come salvare il portale come App sul telefono:</strong>
+                    <ol>
+                        <li><strong>Samsung Internet:</strong> tocca le tre linee <strong>(≡)</strong> in basso a destra &gt; <strong>Aggiungi pagina a</strong> &gt; <strong>Schermata Home</strong>.</li>
+                        <li><strong>Google Chrome:</strong> tocca i tre puntini <strong>(⋮)</strong> in alto a destra &gt; <strong>Aggiungi a schermata Home</strong>.</li>
+                        <li><strong>Recupero Backup (.json):</strong> dentro ciascuna app quiz tocca l'icona <strong>Info (ⓘ)</strong> in alto a destra &gt; <strong>Importa Backup (.json)</strong>.</li>
+                    </ol>
+                </div>
+
+                <div style="font-size:12px; font-weight:800; color:#1A365D; margin-top:2px;">Personalizza nomi dei file su GitHub (opzionale)</div>
+                <p style="font-size:11px; color:#64748B; line-height:1.35;">Se nel repository GitHub hai rinominato i file (es. aggiungendo <code>_v1.html</code>), aggiornali qui sotto:</p>
+
+                <div class="form-group">
+                    <label for="inp-base">File Quiz Base (.html)</label>
+                    <input type="text" id="inp-base" value="cagliari_gpg_quiz.html">
+                </div>
+                <div class="form-group">
+                    <label for="inp-adv">File Quiz Avanzato (.html)</label>
+                    <input type="text" id="inp-adv" value="cagliari_gpg_quiz_avanzato.html">
+                </div>
+                <div class="form-group">
+                    <label for="inp-p1">File Dispensa 1 (.pdf)</label>
+                    <input type="text" id="inp-p1" value="dispensa_1_tulps_dm269.pdf">
+                </div>
+                <div class="form-group">
+                    <label for="inp-p2">File Dispensa 2 (.pdf)</label>
+                    <input type="text" id="inp-p2" value="dispensa_2_diritto_penale.pdf">
+                </div>
+                <div class="form-group">
+                    <label for="inp-p3">File Dispensa 3 (.pdf)</label>
+                    <input type="text" id="inp-p3" value="dispensa_3_tuel_enti_locali.pdf">
+                </div>
+                <div class="form-group">
+                    <label for="inp-p4">File Dispensa 4 (.pdf)</label>
+                    <input type="text" id="inp-p4" value="dispensa_4_diritto_amministrativo.pdf">
+                </div>
+                <div class="form-group">
+                    <label for="inp-p5">File Dispensa 5 (.pdf)</label>
+                    <input type="text" id="inp-p5" value="dispensa_5_privacy_videosorveglianza.pdf">
+                </div>
+
+                <div class="btn-row">
+                    <button type="button" class="btn-reset" onclick="resetCustomLinks()">Ripristina Default</button>
+                    <button type="button" class="btn-save" onclick="saveCustomLinks()">Salva Nomi File</button>
+                </div>
+                <div id="settings-toast" class="status-toast hidden">Collegamenti aggiornati e salvati!</div>
+            </div>
+        </section>
+
+        <footer>
+            CagliariGPG Hub • Materiale didattico offline/online per la preparazione al concorso
+        </footer>
+    </div>
+
+    <script>
+        (function() {
+            const HUB_LINKS_KEY = 'cagliari_gpg_hub_links_v1';
+            const DEFAULT_LINKS = {
+                base: 'cagliari_gpg_quiz.html',
+                adv: 'cagliari_gpg_quiz_avanzato.html',
+                p1: 'dispensa_1_tulps_dm269.pdf',
+                p2: 'dispensa_2_diritto_penale.pdf',
+                p3: 'dispensa_3_tuel_enti_locali.pdf',
+                p4: 'dispensa_4_diritto_amministrativo.pdf',
+                p5: 'dispensa_5_privacy_videosorveglianza.pdf'
+            };
+
+            function safeGet(key) {
+                try {
+                    return window.localStorage.getItem(key);
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            function safeSet(key, val) {
+                try {
+                    window.localStorage.setItem(key, val);
+                } catch (e) {
+                    /* Ignore storage restriction */
+                }
+            }
+
+            function updateCountdown() {
+                const valEl = document.getElementById('countdown-val');
+                const unitEl = document.getElementById('countdown-unit');
+                const boxEl = document.getElementById('countdown-box');
+                if (!valEl || !unitEl) return;
+
+                try {
+                    // 18 Dicembre 2026 ore 12:00 CET (+01:00)
+                    const deadline = new Date('2026-12-18T12:00:00+01:00').getTime();
+                    const now = Date.now();
+                    const diff = deadline - now;
+
+                    if (isNaN(diff)) {
+                        valEl.textContent = '18 Dic';
+                        unitEl.textContent = '2026';
+                        return;
+                    }
+
+                    if (diff <= 0) {
+                        valEl.textContent = 'Scaduta';
+                        unitEl.textContent = 'InPA';
+                        if (boxEl) {
+                            boxEl.style.background = '#F1F5F9';
+                            boxEl.style.color = '#64748B';
+                            boxEl.style.borderColor = '#CBD5E1';
+                        }
+                        return;
+                    }
+
+                    const totalHours = Math.floor(diff / (1000 * 60 * 60));
+                    const days = Math.floor(totalHours / 24);
+                    const hours = totalHours % 24;
+
+                    if (days >= 1) {
+                        valEl.textContent = days + 'g ' + hours + 'h';
+                        unitEl.textContent = 'Rimanenti';
+                    } else {
+                        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                        valEl.textContent = hours + 'h ' + mins + 'm';
+                        unitEl.textContent = 'Ultima ora';
+                    }
+                } catch (e) {
+                    valEl.textContent = '18 Dic';
+                    unitEl.textContent = '2026';
+                }
+            }
+
+            function countCompletedFromStorage(storageKey) {
+                try {
+                    const raw = safeGet(storageKey);
+                    if (!raw) return 0;
+                    const parsed = JSON.parse(raw);
+                    if (!parsed || typeof parsed.answered !== 'object' || parsed.answered === null) return 0;
+                    return Object.keys(parsed.answered).length;
+                } catch (e) {
+                    return 0;
+                }
+            }
+
+            function refreshProgressBadges() {
+                const baseCount = countCompletedFromStorage('cagliari_gpg_quiz_v1');
+                const advCount = countCompletedFromStorage('cagliari_gpg_quiz_avanzato_v1');
+
+                const baseEl = document.getElementById('prog-base');
+                const advEl = document.getElementById('prog-adv');
+
+                if (baseEl) baseEl.textContent = Math.min(250, baseCount) + '/250 completati';
+                if (advEl) advEl.textContent = Math.min(250, advCount) + '/250 completati';
+            }
+
+            function normalizeRelHref(fileName) {
+                const clean = String(fileName || '').trim();
+                if (!clean) return './';
+                if (clean.startsWith('http://') || clean.startsWith('https://') || clean.startsWith('./') || clean.startsWith('/')) {
+                    return clean;
+                }
+                return './' + clean;
+            }
+
+            function applyLinks(links) {
+                const cfg = Object.assign({}, DEFAULT_LINKS, links || {});
+                document.getElementById('link-app-base').setAttribute('href', normalizeRelHref(cfg.base));
+                document.getElementById('link-app-adv').setAttribute('href', normalizeRelHref(cfg.adv));
+                document.getElementById('link-pdf-1').setAttribute('href', normalizeRelHref(cfg.p1));
+                document.getElementById('link-pdf-2').setAttribute('href', normalizeRelHref(cfg.p2));
+                document.getElementById('link-pdf-3').setAttribute('href', normalizeRelHref(cfg.p3));
+                document.getElementById('link-pdf-4').setAttribute('href', normalizeRelHref(cfg.p4));
+                document.getElementById('link-pdf-5').setAttribute('href', normalizeRelHref(cfg.p5));
+
+                document.getElementById('inp-base').value = cfg.base;
+                document.getElementById('inp-adv').value = cfg.adv;
+                document.getElementById('inp-p1').value = cfg.p1;
+                document.getElementById('inp-p2').value = cfg.p2;
+                document.getElementById('inp-p3').value = cfg.p3;
+                document.getElementById('inp-p4').value = cfg.p4;
+                document.getElementById('inp-p5').value = cfg.p5;
+            }
+
+            function loadCustomLinks() {
+                try {
+                    const raw = safeGet(HUB_LINKS_KEY);
+                    if (raw) {
+                        applyLinks(JSON.parse(raw));
+                        return;
+                    }
+                } catch (e) {}
+                applyLinks(DEFAULT_LINKS);
+            }
+
+            window.toggleSettingsPanel = function() {
+                const body = document.getElementById('settings-body');
+                const chev = document.getElementById('settings-chevron');
+                const btn = document.getElementById('settings-toggle-btn');
+                if (!body) return;
+                const isHidden = body.classList.toggle('hidden');
+                if (chev) chev.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+                if (btn) btn.setAttribute('aria-expanded', String(!isHidden));
+            };
+
+            window.saveCustomLinks = function() {
+                const cfg = {
+                    base: document.getElementById('inp-base').value.trim() || DEFAULT_LINKS.base,
+                    adv: document.getElementById('inp-adv').value.trim() || DEFAULT_LINKS.adv,
+                    p1: document.getElementById('inp-p1').value.trim() || DEFAULT_LINKS.p1,
+                    p2: document.getElementById('inp-p2').value.trim() || DEFAULT_LINKS.p2,
+                    p3: document.getElementById('inp-p3').value.trim() || DEFAULT_LINKS.p3,
+                    p4: document.getElementById('inp-p4').value.trim() || DEFAULT_LINKS.p4,
+                    p5: document.getElementById('inp-p5').value.trim() || DEFAULT_LINKS.p5
+                };
+                safeSet(HUB_LINKS_KEY, JSON.stringify(cfg));
+                applyLinks(cfg);
+                const toast = document.getElementById('settings-toast');
+                if (toast) {
+                    toast.classList.remove('hidden');
+                    setTimeout(function() { toast.classList.add('hidden'); }, 2600);
+                }
+            };
+
+            window.resetCustomLinks = function() {
+                safeSet(HUB_LINKS_KEY, JSON.stringify(DEFAULT_LINKS));
+                applyLinks(DEFAULT_LINKS);
+                const toast = document.getElementById('settings-toast');
+                if (toast) {
+                    toast.textContent = 'Nomi file predefiniti ripristinati!';
+                    toast.classList.remove('hidden');
+                    setTimeout(function() {
+                        toast.classList.add('hidden');
+                        toast.textContent = 'Collegamenti aggiornati e salvati!';
+                    }, 2600);
+                }
+            };
+
+            loadCustomLinks();
+            updateCountdown();
+            refreshProgressBadges();
+            setInterval(updateCountdown, 60000);
+            window.addEventListener('pageshow', refreshProgressBadges);
+        })();
+    </script>
+</body>
+</html>
